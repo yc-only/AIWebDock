@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>AIWebDock</title>
+    <link rel="stylesheet" href="./common/base.css" />
+    <link rel="stylesheet" href="./toolbar/toolbar.css" />
+  </head>
+  <body>
+    <header id="bar" class="bar">
+      <div id="tabs" class="tabs"></div>
+      <div class="spacer"></div>
+      <div id="actions" class="actions"></div>
+    </header>
+    <main id="empty" class="empty">
+      <p>还没有打开的 AI 页面</p>
+      <button id="pick" class="primary">选择 AI</button>
+    </main>
+    <script type="module" src="./toolbar/toolbar.ts"></script>
+  </body>
+</html>

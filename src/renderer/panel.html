@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>AIWebDock Panel</title>
+    <link rel="stylesheet" href="./common/base.css" />
+    <link rel="stylesheet" href="./panel/panel.css" />
+  </head>
+  <body>
+    <div id="panel" class="panel">
+      <div class="head">
+        <span class="title">选择 AI</span>
+        <span class="hint" id="hint"></span>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div class="foot">
+        <button id="add" class="link">＋ 添加入口</button>
+        <button id="settings" class="link">设置</button>
+      </div>
+    </div>
+    <script type="module" src="./panel/panel.ts"></script>
+  </body>
+</html>

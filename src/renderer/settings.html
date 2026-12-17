@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src * data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+    <title>AIWebDock 设置</title>
+    <link rel="stylesheet" href="./common/base.css" />
+    <link rel="stylesheet" href="./settings/settings.css" />
+  </head>
+  <body>
+    <nav class="side">
+      <div class="brand">AIWebDock</div>
+      <button class="nav" data-section="entries">AI 入口</button>
+      <button class="nav" data-section="general">通用</button>
+      <div class="side-foot">数据仅保存在本机<br />不上传账号与聊天内容</div>
+    </nav>
+    <section class="content">
+      <div id="sec-entries" class="sec">
+        <h2>AI 入口</h2>
+        <form id="add-form" class="card add">
+          <div class="add-title">添加自定义入口</div>
+          <div class="row">
+            <input id="add-name" placeholder="名称（可选）" />
+            <input id="add-url" placeholder="网址，例如 https://chat.example.com" required />
+            <button type="submit" class="primary">添加</button>
+          </div>
+          <div id="add-error" class="error"></div>
+        </form>
+        <p class="tip">拖动 ⋮⋮ 调整排序；修改会自动保存。每个入口使用独立的登录会话。</p>
+        <div id="list" class="list"></div>
+        <div class="bottom-actions">
+          <button id="reset-builtins" class="ghost">恢复已删除的内置入口</button>
+        </div>
+      </div>
+
+      <div id="sec-general" class="sec">
+        <h2>通用</h2>
+        <div class="card">
+          <div class="setting">
+            <div>
+              <div class="label">全局快捷键</div>
+              <div class="desc">唤出 / 隐藏 AI 选择面板。点击输入框后按下组合键，Backspace 清除。</div>
+            </div>
+            <div class="sc">
+              <input id="shortcut" class="shortcut" readonly />
+              <div id="shortcut-error" class="error"></div>
+            </div>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">开机启动</div>
+              <div class="desc">登录系统后自动启动并显示悬浮球。</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="autoLaunch" /><span></span></label>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">悬浮球始终置顶</div>
+              <div class="desc">悬浮球显示在其它窗口之上。</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="ballAlwaysOnTop" /><span></span></label>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">主窗口置顶</div>
+              <div class="desc">AI 网页窗口保持在最前。</div>
+            </div>
+            <label class="switch"><input type="checkbox" id="dockAlwaysOnTop" /><span></span></label>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">外观主题</div>
+              <div class="desc">切换界面与内嵌网页的配色方案。</div>
+            </div>
+            <select id="theme">
+              <option value="system">跟随系统</option>
+              <option value="light">亮色</option>
+              <option value="dark">暗色</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">面板排序</div>
+              <div class="desc">选择面板中入口的排列方式。</div>
+            </div>
+            <select id="panelSort">
+              <option value="recent">最近使用优先</option>
+              <option value="manual">手动排序</option>
+            </select>
+          </div>
+          <div class="setting">
+            <div>
+              <div class="label">悬浮球透明度</div>
+              <div class="desc">鼠标悬停时始终完全不透明。</div>
+            </div>
+            <input type="range" id="ballOpacity" min="0.3" max="1" step="0.05" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="./settings/settings.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+appId: com.aiwebdock.app
+productName: AIWebDock
+directories:
+  buildResources: resources
+  output: dist
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - resources/**
+extraResources:
+  - from: resources/
+    to: resources/
+win:
+  icon: resources/icon.png
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: ${productName}-Setup-${version}.${ext}
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}
+mac:
+  icon: resources/icon.png
+  target: dmg
+  category: public.app-category.productivity
+  extendInfo:
+    LSUIElement: true
+linux:
+  icon: resources/icon.png
+  target:
+    - AppImage
+    - deb
+  category: Utility
+npmRebuild: false

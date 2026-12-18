@@ -4,6 +4,7 @@ body {
   height: 100%;
   background: transparent;
   overflow: hidden;
+  -webkit-app-region: no-drag;
 }
 
 .ball {
@@ -19,6 +20,7 @@ body {
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.2s ease;
   touch-action: none;
+  -webkit-app-region: no-drag;
 }
 
 .ball:hover {

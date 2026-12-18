@@ -47,6 +47,7 @@ if (!app.requestSingleInstanceLock()) {
 
     dock.setHooks({
       onTabsChanged: () => {
+        ball.resetDrag()
         panel.refresh()
         ball.pushState()
       },

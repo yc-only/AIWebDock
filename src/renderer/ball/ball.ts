@@ -5,6 +5,7 @@ const ballEl = document.getElementById('ball') as HTMLDivElement
 const DBL_MS = 260
 
 let pointerDown = false
+let activePointerId: number | null = null
 let clickTimer: number | null = null
 let lastKey = ''
 
@@ -36,37 +37,58 @@ function handleClick(): void {
   }, DBL_MS)
 }
 
-async function endDrag(): Promise<void> {
+function releaseCapture(): void {
+  if (activePointerId === null) return
+  try {
+    if (ballEl.hasPointerCapture(activePointerId)) ballEl.releasePointerCapture(activePointerId)
+  } catch {
+    /* ignore */
+  }
+  activePointerId = null
+}
+
+async function endDrag(triggerClick: boolean): Promise<void> {
   if (!pointerDown) return
   pointerDown = false
+  releaseCapture()
   ballEl.classList.remove('pressed')
   const dragged = await api.invoke('ball:drag', 'end')
-  if (!dragged) handleClick()
+  if (triggerClick && !dragged) handleClick()
 }
 
 ballEl.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return
   pointerDown = true
+  activePointerId = e.pointerId
   ballEl.classList.add('pressed')
-  ballEl.setPointerCapture(e.pointerId)
+  try {
+    ballEl.setPointerCapture(e.pointerId)
+  } catch {
+    /* ignore */
+  }
   void api.invoke('ball:drag', 'start')
 })
 
-ballEl.addEventListener('pointermove', () => {
+window.addEventListener('pointermove', () => {
   if (pointerDown) void api.invoke('ball:drag', 'move')
 })
 
-ballEl.addEventListener('pointerup', (e) => {
+window.addEventListener('pointerup', (e) => {
   if (e.button !== 0) return
-  if (ballEl.hasPointerCapture(e.pointerId)) ballEl.releasePointerCapture(e.pointerId)
-  void endDrag()
+  void endDrag(true)
 })
 
-ballEl.addEventListener('lostpointercapture', () => void endDrag())
-ballEl.addEventListener('pointercancel', () => void endDrag())
+ballEl.addEventListener('lostpointercapture', () => void endDrag(false))
+window.addEventListener('pointercancel', () => void endDrag(false))
+window.addEventListener('blur', () => void endDrag(false))
 
 window.addEventListener('contextmenu', (e) => {
   e.preventDefault()
+  if (clickTimer !== null) {
+    window.clearTimeout(clickTimer)
+    clickTimer = null
+  }
+  void endDrag(false)
   void api.invoke('ball:contextmenu')
 })
 

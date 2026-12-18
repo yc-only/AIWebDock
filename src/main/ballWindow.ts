@@ -3,7 +3,7 @@ import type { BallPos, BallUiState, Rect } from '../shared/types'
 import { BALL_SIZE, clampToArea, computeSnap, tuckedPosition, type Point } from '../shared/geometry'
 import { store } from './store'
 import { iconFor } from './favicon'
-import { isLinux, loadPage, preloadPath } from './env'
+import { loadPage, preloadPath } from './env'
 
 const DRAG_THRESHOLD = 4
 const TUCK_DELAY = 900
@@ -57,7 +57,7 @@ class BallWindow {
       fullscreenable: false,
       skipTaskbar: true,
       hasShadow: false,
-      focusable: isLinux,
+      focusable: true,
       show: false,
       alwaysOnTop: s.settings.ballAlwaysOnTop,
       title: 'AIWebDock Ball',
@@ -77,7 +77,11 @@ class BallWindow {
       win.showInactive()
       this.scheduleTuck()
     })
-    win.on('closed', () => (this.win = null))
+    win.on('blur', () => this.resetDrag())
+    win.on('closed', () => {
+      this.resetDrag()
+      this.win = null
+    })
 
     screen.on('display-metrics-changed', () => this.revalidate())
     screen.on('display-removed', () => this.revalidate())
@@ -112,10 +116,20 @@ class BallWindow {
     this.scheduleTuck()
   }
 
+  resetDrag(): void {
+    if (this.dragTimer) clearInterval(this.dragTimer)
+    this.dragTimer = null
+    this.dragStart = null
+    this.dragged = false
+  }
+
   // ---------- drag ----------
   dragPhase(phase: 'start' | 'move' | 'end'): boolean {
     const w = this.window()
-    if (!w) return false
+    if (!w) {
+      this.resetDrag()
+      return false
+    }
     if (phase === 'start') {
       this.cancelTuck()
       if (this.tucked) this.untuck()
@@ -131,11 +145,8 @@ class BallWindow {
       return this.dragged
     }
     // end
-    if (this.dragTimer) clearInterval(this.dragTimer)
-    this.dragTimer = null
     const wasDragged = this.dragged
-    this.dragStart = null
-    this.dragged = false
+    this.resetDrag()
     if (wasDragged) {
       const [x, y] = w.getPosition()
       const snap = computeSnap({ x, y }, BALL_SIZE, this.workAreaFor({ x, y }))
@@ -149,6 +160,7 @@ class BallWindow {
 
   private dragTick(): void {
     if (!this.dragStart) return
+    if (!this.window()) return this.resetDrag()
     const c = screen.getCursorScreenPoint()
     const dx = c.x - this.dragStart.cursor.x
     const dy = c.y - this.dragStart.cursor.y

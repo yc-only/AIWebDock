@@ -48,6 +48,7 @@ export function showDock(): void {
 }
 
 export function showBallMenu(): void {
+  ball.resetDrag()
   const s = store().get()
   const menu = Menu.buildFromTemplate([
     { label: '打开主窗口', click: () => showDock() },
